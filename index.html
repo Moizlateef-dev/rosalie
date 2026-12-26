@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ROSALIE — Artisan Bakery &amp; Café · Notting Hill, London</title>
+<meta name="description" content="Rosalie is an artisan bakery & café on Portobello Road, Notting Hill. Celebration cakes, macarons, afternoon tea — baked at dawn, every day.">
+<meta name="theme-color" content="#9C3D5E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROSALIE — Artisan Bakery & Café · Notting Hill, London">
+<meta property="og:description" content="Celebration cakes, macarons and afternoon tea on Portobello Road — baked at dawn, every day.">
+<meta property="og:image" content="https://images.pexels.com/photos/3983663/pexels-photo-3983663.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239C3D5E'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%23FFF9F3' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS & BASE ============ */
+:root{
+  --cream:#FFF9F3;
+  --cream-2:#FDF1E7;
+  --blush:#F9E4DE;
+  --blush-2:#F5D5CE;
+  --pink:#E9A7B8;
+  --pink-soft:#F6CBD4;
+  --rose:#C4597A;
+  --rose-deep:#9C3D5E;
+  --rose-dark:#6E2743;
+  --plum:#43222E;
+  --plum-soft:#6B4252;
+  --gold:#C29A4A;
+  --gold-soft:#E4C87F;
+  --white:#FFFFFF;
+  --shadow-s:0 4px 18px rgba(110,39,67,.10);
+  --shadow-m:0 14px 38px rgba(110,39,67,.16);
+  --shadow-l:0 26px 60px rgba(110,39,67,.22);
+  --r-s:14px; --r-m:22px; --r-l:32px;
+  --font-d:"Fraunces",Georgia,serif;
+  --font-b:"Jost",system-ui,-apple-system,sans-serif;
+  --nav-h:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{
+  font-family:var(--font-b);
+  background:var(--cream);
+  color:var(--plum);
+  font-size:17px;
+  line-height:1.6;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-d);font-weight:500;line-height:1.12;color:var(--plum)}
+::selection{background:var(--pink-soft);color:var(--rose-dark)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
+
+.wrap{width:min(1200px,92%);margin:0 auto}
+section{position:relative}
+.sec-pad{padding:110px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--rose);font-weight:500;
+}
+.eyebrow::before,.eyebrow.center::after{content:"";width:34px;height:1px;background:var(--rose);opacity:.6}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:14px 0 12px}
+.sec-head p{color:var(--plum-soft);font-size:1.05rem}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 32px;border-radius:999px;font-size:.95rem;font-weight:500;
+  letter-spacing:.06em;transition:transform .35s cubic-bezier(.2,.9,.3,1.4),box-shadow .35s,background .3s,color .3s;
+  min-height:50px;
+}
+.btn:active{transform:scale(.97)}
+.btn-rose{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;box-shadow:0 12px 26px rgba(156,61,94,.35)}
+.btn-rose:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(156,61,94,.42)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.28);transform:translateY(-3px)}
+.btn-outline{border:1.5px solid var(--rose);color:var(--rose-deep);background:transparent}
+.btn-outline:hover{background:var(--rose);color:#fff;transform:translateY(-3px)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* reveal defaults (JS enhances) */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ PRELOADER ============ */
+#preloader{
+  position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#FDF3EC,#F9E0D9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:opacity .7s ease,visibility .7s;
+}
+#preloader.done{opacity:0;visibility:hidden}
+#preloader .pl-name{
+  font-family:var(--font-d);font-size:clamp(2.4rem,7vw,4rem);letter-spacing:.28em;
+  color:var(--rose-dark);font-weight:500;text-indent:.28em;
+  animation:plIn 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+#preloader .pl-sub{font-size:.75rem;letter-spacing:.42em;text-transform:uppercase;color:var(--rose);text-indent:.42em;animation:plIn 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+#preloader .pl-line{width:120px;height:2px;background:var(--blush-2);border-radius:2px;overflow:hidden;margin-top:10px}
+#preloader .pl-line i{display:block;height:100%;width:40%;background:var(--rose);border-radius:2px;animation:plBar 1.1s ease-in-out infinite}
+@keyframes plIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes plBar{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:90;height:var(--nav-h);
+  display:flex;align-items:center;
+  background:rgba(255,249,243,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(196,89,122,.14);
+  transition:box-shadow .3s;
+}
+header.scrolled{box-shadow:0 8px 30px rgba(110,39,67,.10)}
+.nav-in{width:min(1280px,94%);margin:0 auto;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--font-d);font-size:1.55rem;font-weight:600;letter-spacing:.22em;color:var(--rose-dark);line-height:1}
+.logo small{display:block;font-family:var(--font-b);font-size:.56rem;letter-spacing:.4em;font-weight:500;color:var(--rose);margin-top:3px}
+.nav-links{display:flex;gap:30px;margin-left:26px}
+.nav-links a{font-size:.92rem;font-weight:400;letter-spacing:.05em;color:var(--plum-soft);position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rose);border-radius:2px;transition:width .3s}
+.nav-links a:hover{color:var(--rose-deep)}
+.nav-links a:hover::after{width:100%}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.open-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:var(--blush);font-size:.8rem;font-weight:500;color:var(--plum);white-space:nowrap;
+}
+.open-badge .dot{width:8px;height:8px;border-radius:50%;background:#3E9B4F;box-shadow:0 0 0 0 rgba(62,155,79,.5);animation:pulse 2s infinite;flex:none}
+.open-badge.closed .dot{background:#C0392B;animation:none;box-shadow:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,155,79,.45)}70%{box-shadow:0 0 0 8px rgba(62,155,79,0)}100%{box-shadow:0 0 0 0 rgba(62,155,79,0)}}
+.icon-btn{
+  position:relative;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--white);box-shadow:var(--shadow-s);transition:transform .3s,box-shadow .3s;flex:none;
+}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-m)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--rose-deep)}
+.count-badge{
+  position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:var(--rose-deep);color:#fff;font-size:.7rem;font-weight:600;display:flex;align-items:center;justify-content:center;
+  transform:scale(0);transition:transform .3s cubic-bezier(.2,.9,.3,1.5);
+}
+.count-badge.show{transform:scale(1)}
+.btn-book{padding:12px 24px;min-height:46px;font-size:.88rem}
+
+/* hamburger */
+.burger{width:46px;height:46px;border-radius:50%;background:var(--plum);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:var(--shadow-s);transition:transform .3s;flex:none}
+.burger:hover{transform:translateY(-2px)}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .4s,opacity .3s,width .3s}
+.burger span:nth-child(2){width:14px;margin-right:6px}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ SIDE PANEL (FORNO-style) ============ */
+#scrim{position:fixed;inset:0;background:rgba(50,18,30,.5);backdrop-filter:blur(3px);z-index:95;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#scrim.show{opacity:1;visibility:visible}
+#panel{
+  position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);z-index:96;
+  background:linear-gradient(165deg,#FFF6F0,#FBE7DF);
+  transform:translateX(-105%);visibility:hidden;
+  transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s linear .55s;
+  display:flex;flex-direction:column;padding:34px 36px;box-shadow:var(--shadow-l);overflow-y:auto;
+}
+#panel.show{transform:none;visibility:visible;transition-delay:0s}
+#panel .p-logo{font-family:var(--font-d);font-size:1.7rem;letter-spacing:.22em;color:var(--rose-dark);font-weight:600}
+#panel .p-tag{font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:var(--rose);margin:4px 0 30px}
+#panel nav{display:flex;flex-direction:column}
+#panel nav a{
+  font-family:var(--font-d);font-size:1.45rem;padding:11px 0;color:var(--plum);
+  border-bottom:1px solid rgba(196,89,122,.14);display:flex;align-items:baseline;gap:14px;transition:color .25s,padding-left .25s;
+}
+#panel nav a i{font-style:normal;font-family:var(--font-b);font-size:.72rem;color:var(--rose);letter-spacing:.15em}
+#panel nav a:hover{color:var(--rose-deep);padding-left:8px}
+#panel .p-foot{margin-top:auto;padding-top:28px;font-size:.88rem;color:var(--plum-soft)}
+#panel .p-foot strong{color:var(--plum);font-weight:500}
+#panel .p-close{align-self:flex-end;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);font-size:1.15rem;color:var(--rose-deep);line-height:1}
+</style>
+<style>
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:118%;object-fit:cover;object-position:center 30%}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(58,20,36,.78) 0%,rgba(74,26,45,.55) 42%,rgba(74,26,45,.18) 75%,rgba(58,20,36,.35) 100%),linear-gradient(to top,rgba(50,16,29,.65),transparent 45%)}
+.hero-in{position:relative;z-index:2;width:min(1200px,92%);margin:0 auto;padding:140px 0 110px}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero .eyebrow::before{background:var(--gold-soft)}
+.hero h1{
+  font-size:clamp(2.9rem,7.6vw,5.6rem);color:#fff;font-weight:500;max-width:12ch;
+  line-height:1.04;margin:22px 0 20px;text-shadow:0 4px 34px rgba(40,10,22,.45);
+}
+.hero h1 em{font-style:italic;color:var(--pink-soft)}
+.hero h1 .hw{display:inline-block;opacity:0;transform:translateY(38px) rotate(2deg)}
+body.loaded .hero h1 .hw{animation:hwIn .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes hwIn{to{opacity:1;transform:none}}
+.hero-sub{font-size:clamp(1.02rem,1.6vw,1.22rem);max-width:52ch;color:rgba(255,255,255,.92);font-weight:300}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:38px}
+.rating-chip{
+  display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.94);color:var(--plum);
+  padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-m);
+}
+.rating-chip .stars{color:#E8A317;letter-spacing:2px;font-size:.95rem}
+.rating-chip small{color:var(--plum-soft);font-weight:400}
+.hero-note{font-size:.92rem;color:rgba(255,255,255,.85);display:inline-flex;align-items:center;gap:8px}
+.hero-note .dot{width:8px;height:8px;border-radius:50%;background:#7BD88F;flex:none}
+.hero-note.closed .dot{background:#FF8A7A}
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.85);
+  font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;text-indent:.34em;text-align:center;
+}
+.scroll-hint::after{content:"";display:block;width:1.5px;height:44px;margin:10px auto 0;background:linear-gradient(rgba(255,255,255,.9),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:linear-gradient(90deg,var(--rose),var(--rose-deep));color:#FFF3EE;overflow:hidden;padding:15px 0;transform:rotate(0deg)}
+.mq-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq-track span{font-family:var(--font-d);font-size:1.05rem;letter-spacing:.14em;padding:0 14px;white-space:nowrap;display:flex;align-items:center;gap:28px}
+.mq-track b{color:var(--gold-soft);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ STORY PANELS ============ */
+.story-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,84px);align-items:center;padding:54px 0}
+.story-panel.flip .sp-media{order:2}
+.sp-media{position:relative}
+.sp-media .frame{border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-l);position:relative}
+.sp-media img{width:100%;height:520px;object-fit:cover;transform:scale(1.12)}
+.sp-media::before{
+  content:"";position:absolute;inset:22px -22px -22px 22px;border:1.5px solid var(--pink);border-radius:var(--r-l);z-index:-1;opacity:.7;
+}
+.story-panel.flip .sp-media::before{inset:22px 22px -22px -22px}
+.sp-num{
+  font-family:var(--font-d);font-size:clamp(4.4rem,8vw,6.6rem);line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--pink);font-weight:600;
+}
+.sp-text h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:10px 0 14px}
+.sp-text h3 em{color:var(--rose);font-style:italic}
+.sp-text p{color:var(--plum-soft);max-width:46ch}
+.sp-proof{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.sp-proof div strong{font-family:var(--font-d);font-size:1.5rem;color:var(--rose-deep);display:block;font-weight:600}
+.sp-proof div span{font-size:.82rem;letter-spacing:.08em;color:var(--plum-soft);text-transform:uppercase}
+
+/* ============ SIGNATURES ============ */
+#signatures{background:linear-gradient(180deg,var(--cream) 0%,var(--blush) 55%,var(--cream) 100%)}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sig-card{
+  background:#fff;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow-s);
+  transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s;display:flex;flex-direction:column;
+}
+.sig-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-l)}
+.sig-card .sc-img{height:250px;overflow:hidden;position:relative}
+.sig-card .sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.sig-card:hover .sc-img img{transform:scale(1.07)}
+.sig-card .sc-badge{position:absolute;top:16px;left:16px;background:rgba(255,255,255,.92);color:var(--rose-deep);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.sig-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sig-body h3{font-size:1.42rem}
+.sig-body p{color:var(--plum-soft);font-size:.97rem;flex:1}
+.sig-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{font-family:var(--font-d);font-size:1.35rem;font-weight:600;color:var(--plum)}
+.price small{font-size:.8rem;color:var(--plum-soft);font-family:var(--font-b);font-weight:400}
+.add-btn{
+  display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;padding:12px 22px;border-radius:999px;
+  font-size:.88rem;font-weight:500;letter-spacing:.04em;transition:background .3s,transform .3s;min-height:46px;
+}
+.add-btn:hover{background:var(--rose-deep);transform:translateY(-2px)}
+.add-btn.added{background:#3E9B4F}
+
+/* ============ MENU ============ */
+.menu-tools{display:flex;flex-direction:column;gap:18px;align-items:center;margin-bottom:44px}
+.cat-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cat-tab{
+  padding:11px 26px;border-radius:999px;border:1.5px solid var(--blush-2);background:#fff;font-size:.93rem;font-weight:500;
+  color:var(--plum-soft);transition:all .3s;min-height:46px;
+}
+.cat-tab:hover{border-color:var(--pink);color:var(--rose-deep)}
+.cat-tab.active{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff;box-shadow:0 10px 22px rgba(156,61,94,.3)}
+.diet-chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;align-items:center}
+.diet-chips .dc-label{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--plum-soft);margin-right:2px}
+.diet-chip{
+  padding:8px 17px;border-radius:999px;background:var(--blush);font-size:.85rem;font-weight:500;color:var(--plum-soft);
+  border:1.5px solid transparent;transition:all .25s;min-height:40px;
+}
+.diet-chip.active{background:#fff;border-color:var(--rose);color:var(--rose-deep)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.menu-card{
+  background:#fff;border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-s);display:flex;flex-direction:column;
+  transition:transform .4s,box-shadow .4s;animation:cardIn .5s ease both;
+}
+.menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.menu-card .mc-img{height:185px;overflow:hidden}
+.mc-ph{height:185px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--blush),var(--pink-soft));font-family:var(--font-d);font-size:3.4rem;color:var(--rose-deep);font-style:italic}
+.menu-card .mc-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.menu-card:hover .mc-img img{transform:scale(1.06)}
+.mc-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:7px;flex:1}
+.mc-body h3{font-size:1.22rem}
+.mc-body p{color:var(--plum-soft);font-size:.93rem;flex:1}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--blush);color:var(--rose-deep)}
+.tag.vegan{background:#E5F2E4;color:#35713B}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.mc-add{padding:10px 20px;min-height:44px;font-size:.85rem}
+.menu-empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--plum-soft);font-family:var(--font-d);font-size:1.25rem;font-style:italic}
+</style>
+<style>
+/* ============ REVIEWS ============ */
+#reviews{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
+.g-summary{
+  display:flex;align-items:center;gap:28px;justify-content:center;flex-wrap:wrap;
+  background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-s);padding:30px 40px;max-width:760px;margin:0 auto 44px;
+}
+.g-score{font-family:var(--font-d);font-size:3.4rem;font-weight:600;line-height:1;color:var(--plum)}
+.g-mid{text-align:left}
+.g-stars{color:#E8A317;font-size:1.3rem;letter-spacing:4px;line-height:1.2}
+.g-mid p{color:var(--plum-soft);font-size:.95rem}
+.g-logo{font-family:var(--font-d);font-size:1.25rem;color:var(--plum-soft)}
+.g-logo b{font-weight:600}
+.g-logo .b1{color:#4285F4}.g-logo .b2{color:#EA4335}.g-logo .b3{color:#FBBC05}.g-logo .b4{color:#34A853}
+.rev-viewport{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rev-track{display:flex;gap:22px;width:max-content;padding:8px 4px 20px;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.rev-card{
+  width:330px;flex:none;background:#fff;border-radius:var(--r-m);box-shadow:var(--shadow-s);padding:26px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.rev-top{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:600;color:#fff;font-size:1.05rem;flex:none}
+.rev-name{font-weight:500;font-size:.98rem;line-height:1.25}
+.rev-when{font-size:.8rem;color:var(--plum-soft)}
+.rev-stars{color:#E8A317;letter-spacing:2.5px;font-size:.92rem}
+.rev-card p{font-size:.94rem;color:var(--plum-soft)}
+.rev-card p strong{color:var(--plum);font-weight:500}
+.rev-nav{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.rev-nav button{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);color:var(--rose-deep);font-size:1.1rem;transition:transform .3s}
+.rev-nav button:hover{transform:translateY(-2px)}
+
+/* ============ VISIT ============ */
+#visit{background:linear-gradient(165deg,var(--blush) 0%,var(--cream) 70%)}
+.visit-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:stretch}
+.visit-card{background:#fff;border-radius:var(--r-l);box-shadow:var(--shadow-s);padding:38px}
+.visit-card h3{font-size:1.6rem;margin-bottom:16px}
+.visit-card h3 em{color:var(--rose);font-style:italic}
+.addr{font-size:1.08rem;line-height:1.7}
+.addr strong{font-weight:500}
+.visit-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hours-table{width:100%;border-collapse:collapse;font-size:.98rem}
+.hours-table td{padding:10px 6px;border-bottom:1px solid var(--blush)}
+.hours-table tr:last-child td{border-bottom:none}
+.hours-table td:last-child{text-align:right;font-weight:400}
+.hours-table tr.today td{color:var(--rose-deep);font-weight:600}
+.hours-table tr.today td:first-child::after{content:" · Today";font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.visit-note{margin-top:18px;font-size:.92rem;color:var(--plum-soft);display:flex;gap:9px;align-items:center}
+.visit-note .dot{width:8px;height:8px;border-radius:50%;background:#3E9B4F;flex:none}
+.visit-note.closed .dot{background:#C0392B}
+
+/* ============ FOOTER ============ */
+footer{background:var(--plum);color:#F5DAD9;padding:74px 0 120px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px}
+footer .f-logo{font-family:var(--font-d);font-size:2rem;letter-spacing:.22em;color:#fff;font-weight:600}
+footer .f-tag{color:var(--pink-soft);font-size:.85rem;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 18px}
+footer p{color:rgba(245,218,217,.75);font-size:.95rem;max-width:38ch}
+footer h4{color:#fff;font-size:1.05rem;letter-spacing:.1em;margin-bottom:16px;font-family:var(--font-b);font-weight:600;text-transform:uppercase}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+footer ul a,footer ul li{color:rgba(245,218,217,.8);font-size:.96rem}
+footer ul a:hover{color:#fff}
+.foot-small{margin-top:52px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:rgba(245,218,217,.55)}
+
+/* ============ CART DRAWER ============ */
+#cartDrawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:97;background:#FFFBF7;
+  transform:translateX(106%);visibility:hidden;box-shadow:var(--shadow-l);
+  transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s linear .55s;
+  display:flex;flex-direction:column;
+}
+#cartDrawer.show{transform:none;visibility:visible;transition-delay:0s}
+.cd-head{display:flex;align-items:center;justify-content:space-between;padding:24px 26px 16px;border-bottom:1px solid var(--blush)}
+.cd-head h3{font-size:1.45rem}
+.cd-head h3 span{color:var(--rose);font-size:1rem;font-family:var(--font-b)}
+.cd-close{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);color:var(--rose-deep);font-size:1.1rem}
+.cd-items{flex:1;overflow-y:auto;padding:10px 26px}
+.cd-empty{text-align:center;padding:56px 10px;color:var(--plum-soft)}
+.cd-empty .big{font-family:var(--font-d);font-size:1.4rem;font-style:italic;color:var(--plum);display:block;margin-bottom:8px}
+.cd-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--blush-2);align-items:center}
+.cd-item img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none}
+.cd-item .ph{width:58px;height:58px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);color:var(--rose-deep);font-size:1.2rem;flex:none}
+.cd-info{flex:1;min-width:0}
+.cd-info h4{font-size:1rem;font-family:var(--font-b);font-weight:500;line-height:1.3}
+.cd-info .unit{font-size:.83rem;color:var(--plum-soft)}
+.qty{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--blush-2);border-radius:999px;padding:3px;margin-top:7px}
+.qty button{width:30px;height:30px;border-radius:50%;font-size:1rem;color:var(--rose-deep);font-weight:600;line-height:1}
+.qty button:hover{background:var(--blush)}
+.qty b{min-width:22px;text-align:center;font-size:.92rem}
+.cd-line{text-align:right}
+.cd-line .amt{font-family:var(--font-d);font-weight:600;font-size:1.05rem}
+.cd-remove{font-size:.78rem;color:var(--rose);text-decoration:underline;margin-top:6px;display:inline-block}
+.cd-foot{padding:20px 26px 26px;border-top:1px solid var(--blush);background:#fff}
+.cd-total{display:flex;justify-content:space-between;font-size:1.05rem;margin-bottom:14px}
+.cd-total b{font-family:var(--font-d);font-size:1.4rem}
+.cd-form{display:grid;gap:10px;margin-bottom:14px}
+.cd-form input,.cd-form select{
+  width:100%;padding:13px 16px;border:1.5px solid var(--blush-2);border-radius:14px;font-family:inherit;font-size:.95rem;background:#FFFBF7;color:var(--plum);
+}
+.cd-form input:focus,.cd-form select:focus{border-color:var(--rose);outline:none}
+.cd-wa{width:100%;background:#25D366;color:#fff;box-shadow:0 12px 26px rgba(37,211,102,.35)}
+.cd-wa:hover{background:#1FB857;transform:translateY(-2px)}
+.cd-hint{font-size:.8rem;color:var(--plum-soft);text-align:center;margin-top:10px}
+.field-err{border-color:#C0392B!important;background:#FDF0EE!important}
+
+/* ============ BOOKING MODAL ============ */
+#bookModal{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;padding:18px;visibility:hidden}
+#bookModal.show{visibility:visible}
+#bookModal .bm-shade{position:absolute;inset:0;background:rgba(50,18,30,.55);backdrop-filter:blur(4px);opacity:0;transition:opacity .4s}
+#bookModal.show .bm-shade{opacity:1}
+.bm-card{
+  position:relative;background:#FFFBF7;width:min(560px,100%);max-height:92svh;overflow-y:auto;border-radius:var(--r-l);
+  padding:36px 38px 34px;box-shadow:var(--shadow-l);transform:translateY(26px) scale(.98);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.3,1),opacity .4s;
+}
+#bookModal.show .bm-card{transform:none;opacity:1}
+.bm-card h3{font-size:1.7rem}
+.bm-card .bm-sub{color:var(--plum-soft);font-size:.95rem;margin:6px 0 20px}
+.bm-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s);color:var(--rose-deep);font-size:1.1rem}
+.bm-progress{display:flex;gap:6px;margin-bottom:26px}
+.bm-progress i{flex:1;height:5px;border-radius:99px;background:var(--blush-2);transition:background .4s}
+.bm-progress i.on{background:linear-gradient(90deg,var(--rose),var(--rose-deep))}
+.bm-step{display:none}
+.bm-step.active{display:block;animation:cardIn .4s ease both}
+.bm-label{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);font-weight:600;margin:0 0 12px}
+.exp-grid{display:grid;gap:11px;margin-bottom:22px}
+.exp-opt{
+  display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border:1.5px solid var(--blush-2);border-radius:18px;background:#fff;transition:all .25s;width:100%;
+}
+.exp-opt:hover{border-color:var(--pink)}
+.exp-opt.sel{border-color:var(--rose);background:var(--blush);box-shadow:var(--shadow-s)}
+.exp-opt .e-ic{font-size:1.5rem}
+.exp-opt strong{font-weight:500;display:block;font-size:1.02rem}
+.exp-opt small{color:var(--plum-soft);font-size:.86rem}
+.exp-opt .e-price{margin-left:auto;font-family:var(--font-d);font-weight:600;color:var(--rose-deep);white-space:nowrap}
+.guests{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid var(--blush-2);border-radius:18px;padding:12px 16px}
+.guests .g-btn{width:42px;height:42px;border-radius:50%;background:var(--blush);color:var(--rose-deep);font-size:1.25rem;font-weight:600}
+.guests b{font-size:1.15rem;min-width:30px;text-align:center}
+.guests span{color:var(--plum-soft);font-size:.92rem}
+.bm-card input[type="date"],.bm-card input[type="text"],.bm-card input[type="tel"]{
+  width:100%;padding:14px 16px;border:1.5px solid var(--blush-2);border-radius:14px;font-family:inherit;font-size:.97rem;background:#fff;color:var(--plum);margin-bottom:16px;
+}
+.bm-card input:focus{border-color:var(--rose);outline:none}
+.slot-grid{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.slot{padding:11px 18px;border-radius:999px;border:1.5px solid var(--blush-2);background:#fff;font-size:.92rem;font-weight:500;transition:all .25s;min-height:46px}
+.slot:hover{border-color:var(--pink)}
+.slot.sel{background:var(--rose-deep);color:#fff;border-color:var(--rose-deep)}
+.slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.bm-nav{display:flex;gap:11px;margin-top:26px}
+.bm-nav .btn{flex:1}
+.bm-err{display:none;background:#FDF0EE;color:#9B2C1F;border-radius:12px;padding:11px 15px;font-size:.88rem;margin-top:14px}
+.bm-err.show{display:block;animation:cardIn .3s ease both}
+.bm-success{text-align:center;padding:14px 0 4px}
+.bm-success .tick{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#E5F2E4;color:#35713B;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.bm-success h3{margin-bottom:8px}
+.bm-success p{color:var(--plum-soft);font-size:.96rem}
+.bm-ref{display:inline-block;margin:18px 0 6px;background:var(--blush);padding:12px 26px;border-radius:999px;font-family:var(--font-d);font-size:1.25rem;letter-spacing:.14em;color:var(--rose-deep);font-weight:600}
+.bm-sum{background:#fff;border:1.5px solid var(--blush-2);border-radius:16px;padding:16px 20px;text-align:left;font-size:.93rem;margin-top:16px}
+.bm-sum div{display:flex;justify-content:space-between;padding:4px 0}
+.bm-sum span{color:var(--plum-soft)}
+
+/* ============ STICKY BAR / TOAST ============ */
+#stickyBar{
+  position:fixed;left:0;right:0;bottom:0;z-index:94;display:none;
+  background:rgba(255,251,247,.94);backdrop-filter:blur(14px);border-top:1px solid var(--blush-2);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns:repeat(4,1fr);box-shadow:0 -10px 30px rgba(110,39,67,.12);
+}
+#stickyBar a,#stickyBar button{
+  display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.72rem;font-weight:500;letter-spacing:.05em;
+  color:var(--plum-soft);padding:7px 2px;min-height:52px;justify-content:center;border-radius:14px;position:relative;
+}
+#stickyBar svg{width:21px;height:21px;stroke:var(--rose-deep)}
+#stickyBar .count-badge{top:0;right:calc(50% - 22px)}
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:120;background:var(--plum);color:#fff;
+  padding:13px 24px;border-radius:999px;font-size:.92rem;box-shadow:var(--shadow-l);opacity:0;visibility:hidden;transition:all .4s;max-width:92vw;text-align:center;
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1020px){
+  .nav-links{display:none}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .sig-grid{grid-template-columns:1fr 1fr}
+  .sig-card:last-child{grid-column:1/-1;max-width:480px;margin:0 auto;width:100%}
+  .story-panel{gap:40px}
+  .sp-media img{height:440px}
+}
+@media(max-width:768px){
+  .sec-pad{padding:76px 0}
+  #stickyBar{display:grid}
+  footer{padding-bottom:130px}
+  .open-badge .b-text{display:none}
+  .open-badge{padding:9px 11px}
+  .btn-book{display:none}
+  .story-panel{grid-template-columns:1fr;padding:38px 0}
+  .story-panel.flip .sp-media{order:0}
+  .sp-media img{height:340px}
+  .sp-media::before{display:none}
+  .visit-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .hero-in{padding:120px 0 130px}
+  .g-summary{padding:24px}
+  .rev-card{width:290px}
+  .bm-card{padding:30px 22px 28px}
+}
+@media(max-width:560px){
+  .menu-grid{grid-template-columns:1fr}
+  .sig-grid{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1;justify-content:center;white-space:nowrap;padding:14px 16px;font-size:.9rem}
+  .logo{font-size:1.3rem}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .hw{opacity:1;transform:none}
+  .mq-track{animation:none}
+}
+</style>
+<style>
+/* ============ POLISH · HOVER SYSTEM · LOCATION OVERLAY ============ */
+section[id]{scroll-margin-top:86px}
+html{scroll-padding-top:86px}
+a,button{-webkit-tap-highlight-color:transparent}
+.gsap-on .rv{transition:none}
+.logo{transition:color .3s}
+.sp-media .frame{transition:box-shadow .45s}
+.rev-card{transition:transform .35s ease,box-shadow .35s ease}
+.visit-card{transition:transform .35s ease,box-shadow .35s ease}
+.g-summary{transition:transform .35s ease,box-shadow .35s ease}
+.rating-chip{transition:transform .3s ease,box-shadow .3s ease}
+.cd-close,.bm-close,.p-close{transition:transform .3s ease,background .3s ease}
+.hours-table tr{transition:background .25s}
+.scroll-hint{transition:color .3s}
+footer ul a{position:relative;transition:color .3s}
+footer ul a::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:0;background:var(--pink);border-radius:2px;transition:width .3s}
+#stickyBar a,#stickyBar button{transition:background .25s,color .25s}
+
+@media (hover:hover) and (pointer:fine){
+  .logo:hover{color:var(--rose)}
+  .rev-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+  .visit-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+  .g-summary:hover{transform:translateY(-3px);box-shadow:var(--shadow-m)}
+  .rating-chip:hover{transform:translateY(-2px)}
+  .sp-media:hover .frame{box-shadow:0 34px 70px rgba(110,39,67,.3)}
+  .hours-table tr:hover td{background:rgba(249,228,222,.55)}
+  .diet-chip:hover{border-color:var(--pink);color:var(--rose-deep);transform:translateY(-1px)}
+  .cd-close:hover,.bm-close:hover,.p-close:hover{background:var(--blush);transform:scale(1.07)}
+  .cd-remove:hover{color:var(--rose-dark)}
+  .scroll-hint:hover{color:#fff}
+  footer ul a:hover::after{width:100%}
+  #stickyBar a:hover,#stickyBar button:hover{background:var(--blush);color:var(--rose-deep)}
+  .marquee:hover .mq-track{animation-play-state:paused}
+  .loc-close:hover{background:#fff;transform:scale(1.07)}
+}
+
+/* ---- Location overlay (in-site map placeholder) ---- */
+#locOverlay{
+  position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;overflow-y:auto;padding:28px 18px;
+}
+#locOverlay.show{opacity:1;visibility:visible}
+#locOverlay .loc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#locOverlay .loc-shade{position:absolute;inset:0;background:linear-gradient(120deg,rgba(52,17,31,.88) 0%,rgba(74,26,45,.78) 48%,rgba(52,17,31,.66) 100%),linear-gradient(to top,rgba(40,12,24,.75),transparent 55%)}
+.loc-in{position:relative;z-index:2;text-align:center;color:#fff;max-width:680px;margin:auto;transform:translateY(16px);transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+#locOverlay.show .loc-in{transform:none}
+.loc-in .eyebrow{color:var(--gold-soft)}
+.loc-in .eyebrow::before,.loc-in .eyebrow::after{background:var(--gold-soft)}
+.loc-in h2{color:#fff;font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.12;margin:18px 0 16px;text-shadow:0 4px 30px rgba(30,8,18,.5)}
+.loc-in h2 em{font-style:italic;color:var(--pink-soft)}
+.loc-copy{color:rgba(255,255,255,.9);font-size:clamp(.99rem,1.4vw,1.1rem);max-width:56ch;margin:0 auto}
+.loc-copy strong{color:#fff;font-weight:500}
+.loc-card{
+  margin:30px auto 32px;max-width:520px;text-align:left;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--r-m);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 24px;
+}
+.loc-card div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.loc-card div:last-child{border-bottom:none}
+.loc-card span{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink-soft);padding-top:3px;flex:none}
+.loc-card strong{font-weight:500;font-size:.98rem;text-align:right}
+.loc-close{
+  position:absolute;top:20px;right:20px;z-index:3;width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.92);color:var(--rose-deep);font-size:1.15rem;box-shadow:var(--shadow-m);
+  display:flex;align-items:center;justify-content:center;transition:transform .3s ease,background .3s ease;
+}
+#locBack{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.7);color:#fff;backdrop-filter:blur(6px)}
+#locBack:hover{background:rgba(255,255,255,.28)}
+
+/* ---- Small-screen hardening (~375px) ---- */
+@media(max-width:480px){
+  .nav-in{gap:10px;width:96%}
+  .logo{font-size:1.18rem;letter-spacing:.15em}
+  .logo small{font-size:.5rem;letter-spacing:.3em}
+  .burger,.icon-btn{width:42px;height:42px}
+  .open-badge{padding:8px 10px}
+  .g-score{font-size:2.6rem}
+  .g-stars{font-size:1.1rem}
+  .visit-card{padding:28px 22px}
+  .exp-opt{padding:14px 15px;gap:11px}
+  .exp-opt .e-price{font-size:.88rem}
+  .exp-opt strong{font-size:.97rem}
+  .cd-item img,.cd-item .ph{width:50px;height:50px;border-radius:12px}
+  .cd-head,.cd-foot{padding-left:20px;padding-right:20px}
+  .cd-items{padding-left:20px;padding-right:20px}
+  .bm-ref{font-size:1.02rem;padding:11px 18px}
+  .sp-proof{gap:16px}
+  .sp-proof div strong{font-size:1.3rem}
+  .foot-small{flex-direction:column;gap:6px}
+  .loc-card div{flex-direction:column;gap:3px}
+  .loc-card strong{text-align:left}
+  .rev-card{width:272px;padding:22px}
+  .hero-note{font-size:.85rem}
+}
+</style>
+<noscript><style>
+#preloader{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+.hero h1 .hw{opacity:1!important;transform:none!important}
+</style></noscript>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-name">ROSALIE</div>
+  <div class="pl-sub">Artisan Bakery &amp; Café</div>
+  <div class="pl-line"><i></i></div>
+</div>
+
+<!-- NAV -->
+<header id="siteHeader">
+  <div class="nav-in">
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="#top">ROSALIE<small>BAKERY &amp; CAFÉ</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#story">Our Story</a>
+      <a href="#signatures">Signatures</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <div class="nav-right">
+      <span class="open-badge" id="openBadge" role="status"><span class="dot"></span><span class="b-text">Checking hours…</span></span>
+      <button class="btn btn-rose btn-book" data-book>Book Afternoon Tea</button>
+      <button class="icon-btn" id="navCartBtn" aria-label="Open your order">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+        <span class="count-badge" data-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SIDE PANEL -->
+<div id="scrim"></div>
+<aside id="panel" aria-label="Site menu">
+  <button class="p-close" id="panelClose" aria-label="Close menu">✕</button>
+  <div class="p-logo">ROSALIE</div>
+  <div class="p-tag">Artisan Bakery &amp; Café</div>
+  <nav>
+    <a href="#top" data-scroll><i>01</i> Home</a>
+    <a href="#story" data-scroll><i>02</i> Our Story</a>
+    <a href="#signatures" data-scroll><i>03</i> Signatures</a>
+    <a href="#menu" data-scroll><i>04</i> Menu &amp; Order</a>
+    <a href="#reviews" data-scroll><i>05</i> Reviews</a>
+    <a href="#visit" data-scroll><i>06</i> Visit Us</a>
+  </nav>
+  <div class="p-foot">
+    <strong>214 Portobello Road</strong><br>
+    Notting Hill, London W11<br><br>
+    <strong><a href="tel:+447700900123">+44 7700 900123</a></strong><br>
+    <span id="panelHours">Checking today's hours…</span>
+  </div>
+</aside>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img id="heroImg" src="https://images.pexels.com/photos/3983663/pexels-photo-3983663.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="Our baker presenting a freshly finished pink celebration cake" fetchpriority="high">
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-in">
+    <span class="eyebrow">Notting Hill · Est. 2016</span>
+    <h1 id="heroTitle">Baked at <em>dawn,</em> gone by <em>dusk.</em></h1>
+    <p class="hero-sub">Small-batch cakes, cloud-soft pastries and macarons in every shade of rose — handmade each morning on Portobello Road.</p>
+    <div class="hero-cta">
+      <a class="btn btn-rose" href="#menu" data-scroll>View the Menu</a>
+      <a class="btn btn-ghost" href="https://wa.me/447700900123?text=Hello%20Rosalie!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+    </div>
+    <div class="hero-meta">
+      <span class="rating-chip"><span class="stars">★★★★★</span> 4.9 <small>· 480+ Google reviews</small></span>
+      <span class="hero-note"><span class="dot"></span><span id="heroHours">Fresh croissants from 8 am daily</span></span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track" id="mqTrack">
+    <span>Baked at dawn <b>✦</b> Rose macarons <b>✦</b> Celebration cakes <b>✦</b> Afternoon tea <b>✦</b> Sourdough Fridays <b>✦</b> Vegan &amp; gluten-free bakes <b>✦</b></span>
+    <span>Baked at dawn <b>✦</b> Rose macarons <b>✦</b> Celebration cakes <b>✦</b> Afternoon tea <b>✦</b> Sourdough Fridays <b>✦</b> Vegan &amp; gluten-free bakes <b>✦</b></span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow center">Our Story</span>
+      <h2>A little bakery with<br>an obsession for <em style="color:var(--rose)">beautiful</em> bakes</h2>
+      <p>Three things make a Rosalie cake a Rosalie cake. Everything else is just flour and butter.</p>
+    </div>
+
+    <article class="story-panel">
+      <div class="sp-media rv"><div class="frame"><img class="parallax" src="https://images.pexels.com/photos/3983580/pexels-photo-3983580.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Decorating a pink celebration cake with chocolate drip" loading="lazy" decoding="async"></div></div>
+      <div class="sp-text rv">
+        <div class="sp-num">01</div>
+        <h3>The <em>Craft</em></h3>
+        <p>Every cake is piped, dripped and finished by hand at our Portobello Road counter — never rushed, never frozen, never "good enough". If it wouldn't stop you in the window, it doesn't leave the kitchen.</p>
+        <div class="sp-proof">
+          <div><strong>14</strong><span>Steps per cake</span></div>
+          <div><strong>0</strong><span>Freezers on site</span></div>
+          <div><strong>100%</strong><span>Finished by hand</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-panel flip">
+      <div class="sp-media rv"><div class="frame"><img class="parallax" src="https://images.pexels.com/photos/3983576/pexels-photo-3983576.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Close-up of ganache being piped onto a pink cake" loading="lazy" decoding="async"></div></div>
+      <div class="sp-text rv">
+        <div class="sp-num">02</div>
+        <h3>The <em>Ingredients</em></h3>
+        <p>French butter, single-origin chocolate, rosewater from Grasse and berries from Kentish farms. We buy small, we buy often, and we taste everything before it goes in a bowl.</p>
+        <div class="sp-proof">
+          <div><strong>48h</strong><span>Max berry age</span></div>
+          <div><strong>82%</strong><span>French butter fat</span></div>
+          <div><strong>9</strong><span>Local suppliers</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-panel">
+      <div class="sp-media rv"><div class="frame"><img class="parallax" src="https://images.pexels.com/photos/3983579/pexels-photo-3983579.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Chocolate being drizzled over a pink layer cake" loading="lazy" decoding="async"></div></div>
+      <div class="sp-text rv">
+        <div class="sp-num">03</div>
+        <h3>The <em>Celebration</em></h3>
+        <p>Weddings in Holland Park, birthdays in basement cafés, "just because" cakes on a Tuesday. Tell us the occasion and we'll design a cake that tastes as good as it photographs.</p>
+        <div class="sp-proof">
+          <div><strong>2,400+</strong><span>Celebration cakes</span></div>
+          <div><strong>72h</strong><span>Custom notice</span></div>
+          <div><strong>4.9★</strong><span>Google rating</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SIGNATURES -->
+<section id="signatures" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow center">The Signatures</span>
+      <h2>The three everyone<br>crosses London for</h2>
+      <p>Our most-ordered bakes, made fresh each morning. When they're gone, they're gone.</p>
+    </div>
+    <div class="sig-grid">
+      <article class="sig-card rv">
+        <div class="sc-img">
+          <img src="https://images.pexels.com/photos/17289682/pexels-photo-17289682.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A slice of rose layer cake on a plate" loading="lazy" decoding="async">
+          <span class="sc-badge">Most Loved</span>
+        </div>
+        <div class="sig-body">
+          <h3>Rose Pistachio Cake</h3>
+          <p>Feather-light rose sponge, Sicilian pistachio cream and a whisper of raspberry. Our first-ever recipe — still the one.</p>
+          <div class="sig-foot">
+            <span class="price">£38 <small>/ whole cake</small></span>
+            <button class="add-btn" data-add="1" aria-label="Add Rose Pistachio Cake to your order">Add +</button>
+          </div>
+        </div>
+      </article>
+      <article class="sig-card rv">
+        <div class="sc-img">
+          <img src="https://images.pexels.com/photos/28826816/pexels-photo-28826816.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Strawberry layer cake served with coffee" loading="lazy" decoding="async">
+          <span class="sc-badge">Summer Icon</span>
+        </div>
+        <div class="sig-body">
+          <h3>Wild Strawberry Cloud Cake</h3>
+          <p>Chiffon layers, mascarpone cloud cream and wild strawberries folded through every bite. Tastes like June.</p>
+          <div class="sig-foot">
+            <span class="price">£36 <small>/ whole cake</small></span>
+            <button class="add-btn" data-add="2" aria-label="Add Wild Strawberry Cloud Cake to your order">Add +</button>
+          </div>
+        </div>
+      </article>
+      <article class="sig-card rv">
+        <div class="sc-img">
+          <img src="https://images.pexels.com/photos/7474228/pexels-photo-7474228.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Pink vanilla macarons arranged with rose petals" loading="lazy" decoding="async">
+          <span class="sc-badge">Gluten-Free</span>
+        </div>
+        <div class="sig-body">
+          <h3>Vanilla Bean Macarons</h3>
+          <p>Crisp shells, Madagascan vanilla ganache, rested 24 hours for that perfect chew. Box of six, ribbon-tied.</p>
+          <div class="sig-foot">
+            <span class="price">£14 <small>/ box of 6</small></span>
+            <button class="add-btn" data-add="5" aria-label="Add Vanilla Bean Macarons to your order">Add +</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="sec-pad" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow center">Menu &amp; Order</span>
+      <h2>Today's counter,<br>straight to your phone</h2>
+      <p>Tap to add, order on WhatsApp, collect from Portobello Road. No apps, no accounts, no queues.</p>
+    </div>
+    <div class="menu-tools rv">
+      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Menu categories"></div>
+      <div class="diet-chips" id="dietChips">
+        <span class="dc-label">Filter:</span>
+        <button class="diet-chip" data-diet="Vegan" aria-pressed="false">Vegan</button>
+        <button class="diet-chip" data-diet="Gluten-Free" aria-pressed="false">Gluten-Free</button>
+        <button class="diet-chip" data-diet="Eggless" aria-pressed="false">Eggless</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow center">Reviews</span>
+      <h2>Notting Hill keeps<br>talking about us</h2>
+    </div>
+    <div class="g-summary rv">
+      <div class="g-score">4.9</div>
+      <div class="g-mid">
+        <div class="g-stars">★★★★★</div>
+        <p>Based on <strong>480+ reviews</strong> on Google</p>
+      </div>
+      <div class="g-logo"><b><span class="b1">G</span><span class="b2">o</span><span class="b3">o</span><span class="b1">g</span><span class="b4">l</span><span class="b2">e</span></b> Reviews</div>
+    </div>
+    <div class="rev-viewport rv">
+      <div class="rev-track" id="revTrack"></div>
+    </div>
+    <div class="rev-nav">
+      <button id="revPrev" aria-label="Previous reviews">←</button>
+      <button id="revNext" aria-label="Next reviews">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow center">Visit Us</span>
+      <h2>Find the pink door<br>on Portobello Road</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card rv">
+        <h3>The <em>Bakery</em></h3>
+        <p class="addr"><strong>Rosalie — Artisan Bakery &amp; Café</strong><br>
+        214 Portobello Road<br>
+        Notting Hill, London W11<br><br>
+        <strong><a href="tel:+447700900123">+44 7700 900123</a></strong><br>
+        <a href="mailto:hello@rosaliebakery.london">hello@rosaliebakery.london</a></p>
+        <div class="visit-actions">
+          <button class="btn btn-rose" data-loc>Map &amp; Directions</button>
+          <button class="btn btn-outline" data-book>Book Afternoon Tea</button>
+        </div>
+        <p class="visit-note" id="visitNote"><span class="dot"></span><span>Checking today's hours…</span></p>
+      </div>
+      <div class="visit-card rv">
+        <h3>Opening <em>Hours</em></h3>
+        <table class="hours-table" id="hoursTable">
+          <tr data-day="Mon"><td>Monday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr data-day="Tue"><td>Tuesday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr data-day="Wed"><td>Wednesday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr data-day="Thu"><td>Thursday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr data-day="Fri"><td>Friday</td><td>8:00 am – 7:00 pm</td></tr>
+          <tr data-day="Sat"><td>Saturday</td><td>8:00 am – 8:00 pm</td></tr>
+          <tr data-day="Sun"><td>Sunday</td><td>9:00 am – 5:00 pm</td></tr>
+        </table>
+        <p style="margin-top:16px;font-size:.92rem;color:var(--plum-soft)">Afternoon tea is served daily from 12 pm — booking recommended at weekends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="f-logo">ROSALIE</div>
+        <div class="f-tag">Artisan Bakery &amp; Café</div>
+        <p>Small-batch celebration cakes, macarons and afternoon tea — baked at dawn on Portobello Road since 2016.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#story" data-scroll>Our Story</a></li>
+          <li><a href="#signatures" data-scroll>Signatures</a></li>
+          <li><a href="#menu" data-scroll>Menu &amp; Order</a></li>
+          <li><a href="#reviews" data-scroll>Reviews</a></li>
+          <li><a href="#visit" data-scroll>Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to Know</h4>
+        <ul>
+          <li>Mon–Fri · 8 am – 7 pm</li>
+          <li>Saturday · 8 am – 8 pm</li>
+          <li>Sunday · 9 am – 5 pm</li>
+          <li><a href="tel:+447700900123">+44 7700 900123</a></li>
+          <li><a href="mailto:hello@rosaliebakery.london">hello@rosaliebakery.london</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-small">
+      <span>© 2026 Rosalie Bakery Ltd. Baked with love in Notting Hill.</span>
+      <span>Demo website — design sample.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<nav id="stickyBar" aria-label="Quick actions">
+  <a href="tel:+447700900123">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+    Call
+  </a>
+  <a href="#menu" data-scroll>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+    Menu
+  </a>
+  <button id="barCartBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+    Order
+    <span class="count-badge" data-cart-count>0</span>
+  </button>
+  <button data-book>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Book
+  </button>
+</nav>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" role="dialog" aria-modal="true" aria-label="Your order">
+  <div class="cd-head">
+    <h3>Your Order <span id="cdCount"></span></h3>
+    <button class="cd-close" id="cartClose" aria-label="Close order">✕</button>
+  </div>
+  <div class="cd-items" id="cdItems"></div>
+  <div class="cd-foot" id="cdFoot" style="display:none">
+    <div class="cd-total"><span>Total</span><b id="cdTotal">£0.00</b></div>
+    <div class="cd-form">
+      <input type="text" id="cdName" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="40">
+      <select id="cdPickup" aria-label="Pickup time"></select>
+    </div>
+    <button class="btn cd-wa" id="cdOrder">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.88 9.88 0 0 0 12.04 2zm0 18.03h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.22-.08-.37-.12-.53.13-.16.24-.62.8-.76.97-.14.16-.28.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.28.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.13-.53-1.29-.74-1.76-.2-.48-.4-.41-.54-.42h-.46c-.16 0-.41.06-.65.29-.24.25-.92.9-.92 2.19 0 1.29.94 2.54 1.07 2.72.13.18 1.85 3.02 4.49 4.24.63.27 1.12.44 1.5.56.63.2 1.21.17 1.66.1.51-.07 1.55-.47 1.97-.97.42-.49.42-1.12.42-1.23 0-.11-.06-.18-.31-.31z"/></svg>
+      Order via WhatsApp
+    </button>
+    <p class="cd-hint">Whole cakes are baked to order — we'll confirm your pickup time on WhatsApp.</p>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="bookModal" role="dialog" aria-modal="true" aria-label="Book a table">
+  <div class="bm-shade" id="bmShade"></div>
+  <div class="bm-card">
+    <button class="bm-close" id="bmClose" aria-label="Close booking">✕</button>
+    <div id="bmMain">
+      <h3>Book your <em style="color:var(--rose)">moment</em></h3>
+      <p class="bm-sub">Afternoon tea, tastings and cake consultations at Portobello Road.</p>
+      <div class="bm-progress" id="bmProgress"><i class="on"></i><i></i><i></i><i></i></div>
+
+      <div class="bm-step active" data-step="1">
+        <p class="bm-label">Step 1 · Choose your experience</p>
+        <div class="exp-grid" id="expGrid">
+          <button class="exp-opt sel" data-exp="Afternoon Tea" data-price="£28 per person" data-amount="28">
+            <span class="e-ic">🫖</span>
+            <span><strong>Afternoon Tea</strong><small>Three tiers, unlimited tea, 90 minutes</small></span>
+            <span class="e-price">£28 pp</span>
+          </button>
+          <button class="exp-opt" data-exp="Celebration Cake Consultation" data-price="Free" data-amount="0">
+            <span class="e-ic">🎂</span>
+            <span><strong>Celebration Cake Consultation</strong><small>Design your cake with our head baker</small></span>
+            <span class="e-price">Free</span>
+          </button>
+          <button class="exp-opt" data-exp="Private Tasting" data-price="£15 per person" data-amount="15">
+            <span class="e-ic">🧁</span>
+            <span><strong>Private Tasting</strong><small>Six signature minis + fizz, for two or more</small></span>
+            <span class="e-price">£15 pp</span>
+          </button>
+        </div>
+        <p class="bm-label">Guests</p>
+        <div class="guests">
+          <button class="g-btn" id="gMinus" aria-label="Fewer guests">−</button>
+          <b id="gCount">2</b>
+          <button class="g-btn" id="gPlus" aria-label="More guests">+</button>
+          <span id="gNote">guests (max 8)</span>
+        </div>
+      </div>
+
+      <div class="bm-step" data-step="2">
+        <p class="bm-label">Step 2 · Pick a date &amp; time</p>
+        <input type="date" id="bmDate" aria-label="Booking date">
+        <p class="bm-label">Time</p>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+
+      <div class="bm-step" data-step="3">
+        <p class="bm-label">Step 3 · Your details</p>
+        <input type="text" id="bmName" placeholder="Full name" aria-label="Full name" autocomplete="name" maxlength="50">
+        <input type="tel" id="bmPhone" placeholder="Mobile number" aria-label="Mobile number" autocomplete="tel" maxlength="20">
+        <p style="font-size:.88rem;color:var(--plum-soft)">Your booking opens in WhatsApp, ready to send. No spam, ever — just cake news.</p>
+      </div>
+
+      <div class="bm-step" data-step="4">
+        <div class="bm-success">
+          <div class="tick">✓</div>
+          <h3>You're booked in!</h3>
+          <p>We've opened WhatsApp with your booking details — just press send to confirm, and show this reference when you arrive.</p>
+          <div class="bm-ref" id="bmRef">RS-000000</div>
+          <div class="bm-sum" id="bmSum"></div>
+        </div>
+      </div>
+
+      <div class="bm-err" id="bmErr"></div>
+      <div class="bm-nav" id="bmNav">
+        <button class="btn btn-outline" id="bmBack" style="visibility:hidden">Back</button>
+        <button class="btn btn-rose" id="bmNext">Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION OVERLAY (in-site map placeholder) -->
+<div id="locOverlay" role="dialog" aria-modal="true" aria-label="Find us">
+  <img class="loc-bg" src="https://images.pexels.com/photos/3983580/pexels-photo-3983580.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" loading="lazy" decoding="async">
+  <div class="loc-shade"></div>
+  <button class="loc-close" id="locClose" aria-label="Close location view">✕</button>
+  <div class="loc-in">
+    <span class="eyebrow center">Visit Us</span>
+    <h2>Your street. Your name.<br>Your map — <em>right here.</em></h2>
+    <p class="loc-copy">This is the page your customers land on when they're ready to visit. On your live site it carries <strong>your own address, an interactive map and one-tap directions</strong> — so they arrive at your door, not your competitor's.</p>
+    <div class="loc-card">
+      <div><span>Address</span><strong>214 Portobello Road, Notting Hill, London W11</strong></div>
+      <div><span>Phone</span><strong>+44 7700 900123</strong></div>
+      <div><span>Hours</span><strong>Mon–Fri 8–7 · Sat 8–8 · Sun 9–5</strong></div>
+    </div>
+    <a class="btn btn-rose" href="https://www.google.com/maps/dir/?api=1&amp;destination=214+Portobello+Road,+Notting+Hill,+London+W11" target="_blank" rel="noopener">Get Directions</a>
+    <button class="btn" id="locBack">← Back to the site</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $  = (s,c)=> (c||document).querySelector(s);
+const $$ = (s,c)=> Array.from((c||document).querySelectorAll(s));
+const money = n => "£" + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WA_NUMBER = "447700900123";
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Broken-image fallback ---------- */
+document.addEventListener("error", e=>{
+  const img = e.target;
+  if(!img || img.tagName !== "IMG") return;
+  const card = img.closest(".menu-card,.sig-card");
+  if(card){
+    const holder = img.parentElement;
+    const name = (card.querySelector("h3")||{}).textContent || "R";
+    holder.className = "mc-ph"; holder.textContent = name.charAt(0);
+    if(card.classList.contains("sig-card")) holder.style.height = "250px";
+  } else { img.style.opacity = "0"; }
+}, true);
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+/* ---------- Preloader ---------- */
+function hidePreloader(){
+  const p = $("#preloader"); if(!p || p.classList.contains("done")) return;
+  p.classList.add("done"); document.body.classList.add("loaded");
+  setTimeout(()=> p.remove(), 900);
+}
+window.addEventListener("load", ()=> setTimeout(hidePreloader, 500));
+setTimeout(hidePreloader, 2600); /* failsafe */
+
+/* ---------- Hero headline word split ---------- */
+(function splitHero(){
+  const h = $("#heroTitle"); if(!h) return;
+  let i = 0;
+  (function walk(node){
+    Array.from(node.childNodes).forEach(ch=>{
+      if(ch.nodeType===3){
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(" ")); }
+          else{
+            const s=document.createElement("span"); s.className="hw"; s.style.setProperty("--i", i++); s.textContent=part;
+            frag.appendChild(s);
+          }
+        });
+        node.replaceChild(frag, ch);
+      } else if(ch.nodeType===1){ walk(ch); }
+    });
+  })(h);
+})();
+
+/* ---------- Opening hours / live badge ---------- */
+const HOURS = { Mon:[8,19], Tue:[8,19], Wed:[8,19], Thu:[8,19], Fri:[8,19], Sat:[8,20], Sun:[9,17] };
+const DAYS  = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function fmtTime(mins){
+  let h = Math.floor(mins/60), m = mins%60;
+  const ap = h>=12 ? "pm" : "am"; let h12 = h%12; if(h12===0) h12=12;
+  return h12 + (m? ":"+String(m).padStart(2,"0") : "") + " " + ap;
+}
+function londonParts(){
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const o = {}; parts.forEach(p=> o[p.type]=p.value);
+  let hr = parseInt(o.hour,10); if(hr===24) hr=0;
+  return { day:o.weekday, mins: hr*60 + parseInt(o.minute,10) };
+}
+function openStatus(){
+  const {day, mins} = londonParts();
+  const idx = DAYS.indexOf(day);
+  const [o,c] = HOURS[day];
+  if(mins >= o*60 && mins < c*60) return { open:true, msg:"Open now · Closes " + fmtTime(c*60), hero:"Open now — fresh bakes until " + fmtTime(c*60) + " today" };
+  if(mins < o*60) return { open:false, msg:"Closed · Opens " + fmtTime(o*60) + " today", hero:"Currently closed — we open at " + fmtTime(o*60) + " today" };
+  const nd = DAYS[(idx+1)%7], no = HOURS[nd][0];
+  return { open:false, msg:"Closed · Opens " + fmtTime(no*60) + " " + (idx===5||idx===6 ? nd : "tomorrow"), hero:"Currently closed — back " + (idx===5||idx===6 ? nd : "tomorrow") + " at " + fmtTime(no*60) };
+}
+function refreshBadge(){
+  const st = openStatus();
+  const badge = $("#openBadge");
+  badge.classList.toggle("closed", !st.open);
+  badge.querySelector(".b-text").textContent = st.msg;
+  badge.title = st.msg;
+  const hh = $("#heroHours"); if(hh){ hh.textContent = st.hero; hh.parentElement.classList.toggle("closed", !st.open); }
+  const ph = $("#panelHours"); if(ph) ph.textContent = st.msg;
+  const vn = $("#visitNote");
+  if(vn){ vn.classList.toggle("closed", !st.open); vn.querySelector("span:last-child").textContent = st.hero + "."; }
+  const {day} = londonParts();
+  $$("#hoursTable tr").forEach(tr=> tr.classList.toggle("today", tr.dataset.day===day));
+}
+refreshBadge(); setInterval(refreshBadge, 60000);
+
+/* ---------- Menu data & rendering ---------- */
+const IMG = id => "https://images.pexels.com/photos/"+id+"/pexels-photo-"+id+".jpeg?auto=compress&cs=tinysrgb&w=800";
+const MENU = [
+  {id:1,  name:"Rose Pistachio Layer Cake",   cat:"Cakes",    price:38,   img:17289682, tags:[],               desc:"Rose sponge, Sicilian pistachio cream and a whisper of raspberry."},
+  {id:2,  name:"Wild Strawberry Cloud Cake",  cat:"Cakes",    price:36,   img:28826816, tags:[],               desc:"Chiffon layers, mascarpone cloud cream, wild strawberries."},
+  {id:3,  name:"Baked Strawberry Cheesecake", cat:"Cakes",    price:32,   img:19202781, tags:[],               desc:"Baked vanilla cheesecake crowned with glazed strawberries."},
+  {id:4,  name:"Flourless Chocolate Torte",   cat:"Cakes",    price:34,   img:null,     tags:["Gluten-Free"],  desc:"70% dark chocolate, rose petals — and no flour at all."},
+  {id:5,  name:"Vanilla Bean Macarons",       cat:"Pastries", price:14,   img:7474228,  tags:["Gluten-Free"],  desc:"Madagascan vanilla ganache. Box of six, ribbon-tied."},
+  {id:6,  name:"Raspberry Macarons",          cat:"Pastries", price:14,   img:18924011, tags:["Gluten-Free"],  desc:"Tart raspberry ganache in blush-pink shells. Box of six."},
+  {id:7,  name:"Butter Croissant",            cat:"Pastries", price:4.20, img:null,     tags:[],               desc:"Laminated over three days with French butter."},
+  {id:8,  name:"Rose & Pistachio Danish",     cat:"Pastries", price:5.50, img:null,     tags:[],               desc:"Flaky pastry, rose custard, crushed Sicilian pistachio."},
+  {id:9,  name:"Classic Brioche Loaf",        cat:"Breads",   price:7,    img:null,     tags:[],               desc:"Golden, feathery and unapologetically buttery."},
+  {id:10, name:"Banana & Walnut Loaf",        cat:"Breads",   price:8,    img:null,     tags:["Vegan","Eggless"], desc:"Toasted walnuts and cinnamon — no dairy, no eggs."},
+  {id:11, name:"Rose Latte",                  cat:"Drinks",   price:4.80, img:8942452,  tags:[],               desc:"Double shot, rose-kissed steamed milk, petal dust."},
+  {id:12, name:"Vegan Rose Hot Chocolate",    cat:"Drinks",   price:5.20, img:null,     tags:["Vegan","Eggless"], desc:"Oat milk, 70% chocolate and a drop of rosewater."}
+];
+const byId = id => MENU.find(m=>m.id===id);
+const state = { cat:"All", diet:new Set() };
+
+const catTabs = $("#catTabs");
+["All","Cakes","Pastries","Breads","Drinks"].forEach(c=>{
+  const b=document.createElement("button");
+  b.className="cat-tab"+(c==="All"?" active":""); b.textContent=c; b.setAttribute("role","tab"); b.setAttribute("aria-selected", c==="All" ? "true" : "false");
+  b.addEventListener("click",()=>{
+    state.cat=c; $$(".cat-tab",catTabs).forEach(t=>{ t.classList.toggle("active",t===b); t.setAttribute("aria-selected", t===b ? "true" : "false"); }); renderMenu();
+  });
+  catTabs.appendChild(b);
+});
+$$("#dietChips .diet-chip").forEach(ch=>{
+  ch.addEventListener("click",()=>{
+    const d=ch.dataset.diet;
+    state.diet.has(d) ? state.diet.delete(d) : state.diet.add(d);
+    ch.classList.toggle("active"); ch.setAttribute("aria-pressed", ch.classList.contains("active") ? "true" : "false"); renderMenu();
+  });
+});
+function renderMenu(){
+  const grid = $("#menuGrid");
+  const items = MENU.filter(m =>
+    (state.cat==="All" || m.cat===state.cat) &&
+    Array.from(state.diet).every(d=> m.tags.includes(d))
+  );
+  grid.innerHTML = "";
+  if(!items.length){
+    grid.innerHTML = '<div class="menu-empty">Nothing on the counter matches that — try clearing a filter.</div>';
+    return;
+  }
+  items.forEach(m=>{
+    const card=document.createElement("article"); card.className="menu-card";
+    card.innerHTML =
+      (m.img ? '<div class="mc-img"><img src="'+IMG(m.img)+'" alt="'+m.name+'" loading="lazy" decoding="async"></div>' : '<div class="mc-ph" aria-hidden="true">'+m.name.charAt(0)+'</div>') +
+      '<div class="mc-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p>' +
+      (m.tags.length ? '<div class="tag-row">'+m.tags.map(t=>'<span class="tag'+(t==="Vegan"?" vegan":"")+'">'+t+'</span>').join("")+'</div>' : "") +
+      '<div class="mc-foot"><span class="price">'+money(m.price)+'</span>' +
+      '<button class="add-btn mc-add" data-add="'+m.id+'" aria-label="Add '+m.name+' to your order">Add +</button></div></div>';
+    grid.appendChild(card);
+  });
+}
+renderMenu();
+
+/* ---------- Cart / WhatsApp order builder ---------- */
+const cart = new Map(); /* id -> qty */
+const drawer = $("#cartDrawer"), scrim = $("#scrim");
+let lenisRef = null; /* set later if Lenis loads */
+
+function cartCount(){ let n=0; cart.forEach(q=> n+=q); return n; }
+function cartTotal(){ let t=0; cart.forEach((q,id)=> t += byId(id).price*q); return t; }
+
+function syncBadges(){
+  const n = cartCount();
+  $$("[data-cart-count]").forEach(b=>{ b.textContent=n; b.classList.toggle("show", n>0); });
+  $("#cdCount").textContent = n ? "· " + n + (n===1?" item":" items") : "";
+}
+function addToCart(id, btn){
+  cart.set(id, (cart.get(id)||0)+1);
+  syncBadges(); renderCart();
+  if(btn){
+    if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.classList.add("added"); btn.textContent = "Added ✓";
+    clearTimeout(btn._addTimer);
+    btn._addTimer = setTimeout(()=>{ btn.classList.remove("added"); btn.textContent = btn.dataset.label; }, 1200);
+  }
+  toast(byId(id).name + " added to your order");
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-add]");
+  if(b) addToCart(parseInt(b.dataset.add,10), b);
+});
+function renderCart(){
+  const box = $("#cdItems"), foot = $("#cdFoot");
+  if(cart.size===0){
+    box.innerHTML = '<div class="cd-empty"><span class="big">Your basket is empty…</span>Warm croissants are waiting on the menu.</div>';
+    foot.style.display = "none"; return;
+  }
+  foot.style.display = "";
+  box.innerHTML = "";
+  cart.forEach((q,id)=>{
+    const m = byId(id);
+    const row = document.createElement("div"); row.className="cd-item";
+    row.innerHTML =
+      (m.img ? '<img src="'+IMG(m.img)+'" alt="">' : '<div class="ph">'+m.name.charAt(0)+'</div>') +
+      '<div class="cd-info"><h4>'+m.name+'</h4><span class="unit">'+money(m.price)+' each</span>' +
+      '<div class="qty"><button data-act="dec" data-id="'+id+'" aria-label="Decrease">−</button><b>'+q+'</b><button data-act="inc" data-id="'+id+'" aria-label="Increase">+</button></div></div>' +
+      '<div class="cd-line"><div class="amt">'+money(m.price*q)+'</div><button class="cd-remove" data-act="rm" data-id="'+id+'">Remove</button></div>';
+    box.appendChild(row);
+  });
+  $("#cdTotal").textContent = money(cartTotal());
+}
+$("#cdItems").addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const id = parseInt(b.dataset.id,10), act = b.dataset.act;
+  if(act==="inc") cart.set(id, cart.get(id)+1);
+  if(act==="dec"){ const q = cart.get(id)-1; q<=0 ? cart.delete(id) : cart.set(id,q); }
+  if(act==="rm") cart.delete(id);
+  syncBadges(); renderCart();
+});
+/* pickup options (no "ASAP" while closed) */
+function buildPickup(){
+  const sel = $("#cdPickup"), prev = sel.value;
+  const opts = openStatus().open
+    ? ["As soon as possible (30–45 min)","In about 1 hour","In about 2 hours","Tomorrow morning"]
+    : ["Tomorrow morning","Tomorrow afternoon","In 2 days"];
+  sel.innerHTML = "";
+  opts.forEach((t,i)=>{
+    const o=document.createElement("option"); o.value=t; o.textContent=(i===0?"Pickup: ":"")+t; sel.appendChild(o);
+  });
+  if(opts.includes(prev)) sel.value = prev;
+}
+buildPickup();
+$("#cdOrder").addEventListener("click", ()=>{
+  const nameEl = $("#cdName"), name = nameEl.value.trim();
+  if(!name){ nameEl.classList.add("field-err"); nameEl.focus(); toast("Please add your name so we can label your box"); return; }
+  nameEl.classList.remove("field-err");
+  const lines = ["Hello Rosalie! I'd like to order:",""];
+  cart.forEach((q,id)=>{ const m=byId(id); lines.push("• "+q+" × "+m.name+" — "+money(m.price*q)); });
+  lines.push("", "Total: "+money(cartTotal()), "Name: "+name, "Pickup: "+$("#cdPickup").value, "", "Thank you!");
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+});
+
+/* drawer open/close */
+function lockScroll(on){
+  document.body.classList.toggle("locked", on);
+  if(lenisRef){ on ? lenisRef.stop() : lenisRef.start(); }
+}
+function openCart(){ buildPickup(); renderCart(); drawer.classList.add("show"); scrim.classList.add("show"); lockScroll(true); }
+function closeCart(){ drawer.classList.remove("show"); if(!$("#panel").classList.contains("show")){ scrim.classList.remove("show"); lockScroll(false); } }
+$("#navCartBtn").addEventListener("click", openCart);
+$("#barCartBtn").addEventListener("click", openCart);
+$("#cartClose").addEventListener("click", closeCart);
+syncBadges(); renderCart();
+
+/* ---------- Side panel & overlay management ---------- */
+const panel = $("#panel"), burger = $("#burgerBtn");
+function anyOverlayOpen(){
+  return panel.classList.contains("show") || drawer.classList.contains("show") ||
+         $("#bookModal").classList.contains("show") || $("#locOverlay").classList.contains("show");
+}
+function openPanel(){
+  panel.classList.add("show"); scrim.classList.add("show");
+  burger.classList.add("open"); burger.setAttribute("aria-expanded","true"); lockScroll(true);
+}
+function closeOverlays(){
+  panel.classList.remove("show"); burger.classList.remove("open"); burger.setAttribute("aria-expanded","false");
+  drawer.classList.remove("show"); scrim.classList.remove("show"); lockScroll(false);
+}
+burger.addEventListener("click", ()=> panel.classList.contains("show") ? closeOverlays() : openPanel());
+$("#panelClose").addEventListener("click", closeOverlays);
+scrim.addEventListener("click", closeOverlays);
+
+/* ---------- Smooth scrolling (Lenis-aware) ---------- */
+let lenis = null;
+function scrollToEl(el){
+  const y = el.getBoundingClientRect().top + window.scrollY - 78;
+  if(lenis){ lenis.scrollTo(y, { duration: 1.25 }); }
+  else{ window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" }); }
+}
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click", e=>{
+    const id = a.getAttribute("href");
+    if(!id || id.length < 2) return;
+    const el = document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    const wasOpen = panel.classList.contains("show");
+    if(wasOpen) closeOverlays();
+    setTimeout(()=> scrollToEl(el), wasOpen ? 60 : 0);
+  });
+});
+
+/* ---------- Header shadow ---------- */
+const header = $("#siteHeader");
+window.addEventListener("scroll", ()=> header.classList.toggle("scrolled", window.scrollY > 12), { passive:true });
+
+/* ---------- Reviews ---------- */
+const REVIEWS = [
+  { n:"Amelia H.",     w:"2 weeks ago",   c:"#C4597A", t:'The <strong>rose pistachio cake</strong> made my mum tear up at her 60th. Moist, fragrant, never too sweet — we have ordered it four times since.' },
+  { n:"Priya S.",      w:"a month ago",   c:"#9C3D5E", t:'Better than the macarons I queued for in Paris. The <strong>vanilla bean macarons</strong> have that perfect chew — crisp shell, soft centre.' },
+  { n:"Charlotte W.",  w:"3 weeks ago",   c:"#C29A4A", t:'Booked <strong>afternoon tea</strong> for my sister\u2019s hen do. Three tiers of heaven, and the rose latte is basically a work of art.' },
+  { n:"James T.",      w:"2 months ago",  c:"#7A9B76", t:'I pop in for a coffee and leave with a box of <strong>butter croissants</strong> every single time. A dangerous place to live near.' },
+  { n:"Sofia M.",      w:"a month ago",   c:"#8A6BA8", t:'The <strong>wild strawberry cloud cake</strong> genuinely tastes like June. The lightest sponge I have ever had — gone within a day.' },
+  { n:"Eleanor B.",    w:"2 months ago",  c:"#4E7FA0", t:'As a coeliac, a bakery that takes gluten-free seriously is rare. Their <strong>flourless chocolate torte</strong> is unreal. I nearly cried.' },
+  { n:"Tom & Jess R.", w:"3 months ago",  c:"#D08159", t:'They designed our <strong>wedding cake</strong> from a two-minute sketch at the consultation. Six months on, guests are still talking about it.' }
+];
+const revTrack = $("#revTrack");
+REVIEWS.forEach(r=>{
+  const card = document.createElement("article"); card.className = "rev-card";
+  card.innerHTML =
+    '<div class="rev-top"><span class="avatar" style="background:'+r.c+'">'+r.n.charAt(0)+'</span>' +
+    '<span><span class="rev-name">'+r.n+'</span><br><span class="rev-when">'+r.w+' · Google</span></span></div>' +
+    '<div class="rev-stars">★★★★★</div><p>'+r.t+'</p>';
+  revTrack.appendChild(card);
+});
+let rIdx = 0, rTimer = null;
+function revStep(){ const c = revTrack.querySelector(".rev-card"); return c ? c.offsetWidth + 22 : 352; }
+function revMax(){ return Math.max(0, revTrack.scrollWidth - revTrack.parentElement.clientWidth); }
+function goRev(dir){
+  const step = revStep(), maxIdx = Math.ceil(revMax() / step);
+  rIdx += dir;
+  if(dir === 0) rIdx = Math.min(rIdx, maxIdx);
+  if(rIdx > maxIdx) rIdx = 0;
+  if(rIdx < 0) rIdx = maxIdx;
+  revTrack.style.transform = "translateX(" + (-Math.min(rIdx * step, revMax())) + "px)";
+}
+function startRevTimer(){ if(reduced) return; stopRevTimer(); rTimer = setInterval(()=> goRev(1), 4200); }
+function stopRevTimer(){ if(rTimer) clearInterval(rTimer); rTimer = null; }
+$("#revNext").addEventListener("click", ()=>{ goRev(1); startRevTimer(); });
+$("#revPrev").addEventListener("click", ()=>{ goRev(-1); startRevTimer(); });
+const revVp = $(".rev-viewport");
+revVp.addEventListener("pointerenter", stopRevTimer);
+revVp.addEventListener("pointerleave", startRevTimer);
+revVp.addEventListener("touchstart", stopRevTimer, { passive:true });
+startRevTimer();
+window.addEventListener("resize", ()=> goRev(0));
+
+/* ---------- Booking stepper ---------- */
+const bk = { step:1, exp:"Afternoon Tea", price:"£28 per person", amount:28, guests:2, date:"", slot:"", slot24:"", done:false };
+const bookModal = $("#bookModal"), bmErr = $("#bmErr");
+const bmDate = $("#bmDate"), bmName = $("#bmName"), bmPhone = $("#bmPhone");
+(function(){
+  bmDate.min = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const sg = $("#slotGrid");
+  ["11:00","12:30","14:00","15:30","17:00"].forEach(t=>{
+    const [h,m] = t.split(":").map(Number);
+    const b = document.createElement("button"); b.type="button"; b.className="slot";
+    b.textContent = fmtTime(h*60+m); b.dataset.time = t;
+    b.addEventListener("click", ()=>{ bk.slot24 = t; bk.slot = b.textContent; $$(".slot", sg).forEach(s=> s.classList.toggle("sel", s===b)); hideErr(); });
+    sg.appendChild(b);
+  });
+})();
+function slotProblem(t24){
+  if(!bk.date) return "";
+  const todayLondon = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  if(bk.date < todayLondon) return "That date has already passed — please pick a future date.";
+  const dayName = DAYS[(new Date(bk.date + "T12:00:00").getDay() + 6) % 7];
+  const [h,m] = t24.split(":").map(Number), mins = h*60 + m;
+  const [openH, closeH] = HOURS[dayName];
+  if(bk.exp === "Afternoon Tea" && mins < 12*60) return "Afternoon tea is served from 12 pm — please pick a later time.";
+  if(mins < openH*60 || mins > closeH*60 - 60) return "That time is too close to closing (" + fmtTime(closeH*60) + ") — please pick an earlier slot.";
+  if(bk.date === todayLondon && mins <= londonParts().mins) return "That time has already passed today — please pick a later slot.";
+  return "";
+}
+function refreshSlots(){
+  $$("#slotGrid .slot").forEach(b=>{
+    const bad = !!slotProblem(b.dataset.time);
+    b.disabled = bad;
+    if(bad && bk.slot24 === b.dataset.time){ bk.slot = ""; bk.slot24 = ""; b.classList.remove("sel"); }
+  });
+}
+$$("#expGrid .exp-opt").forEach(o=>{
+  o.addEventListener("click", ()=>{
+    $$("#expGrid .exp-opt").forEach(x=> x.classList.toggle("sel", x===o));
+    bk.exp = o.dataset.exp; bk.price = o.dataset.price; bk.amount = parseFloat(o.dataset.amount) || 0;
+    if(bk.exp === "Private Tasting" && bk.guests < 2){ bk.guests = 2; $("#gCount").textContent = "2"; }
+    $("#gNote").textContent = bk.exp === "Private Tasting" ? "guests (min 2, max 8)" : "guests (max 8)";
+    refreshSlots(); hideErr();
+  });
+});
+$("#gMinus").addEventListener("click", ()=>{ bk.guests = Math.max(bk.exp === "Private Tasting" ? 2 : 1, bk.guests-1); $("#gCount").textContent = bk.guests; });
+$("#gPlus").addEventListener("click", ()=>{ bk.guests = Math.min(8, bk.guests+1); $("#gCount").textContent = bk.guests; });
+bmDate.addEventListener("change", ()=>{ bk.date = bmDate.value; refreshSlots(); hideErr(); });
+function showErr(msg){ bmErr.textContent = msg; bmErr.classList.add("show"); }
+function hideErr(){ bmErr.classList.remove("show"); }
+function setStep(n){
+  bk.step = n; hideErr();
+  $$(".bm-step").forEach(s=> s.classList.toggle("active", parseInt(s.dataset.step,10) === n));
+  $$("#bmProgress i").forEach((bar,i)=> bar.classList.toggle("on", i < n));
+  $("#bmBack").style.visibility = (n > 1 && n < 4) ? "visible" : "hidden";
+  $("#bmNext").textContent = n === 3 ? "Confirm Booking" : "Continue";
+  $("#bmNav").style.display = n === 4 ? "none" : "flex";
+}
+function validateStep(){
+  if(bk.step === 2){
+    if(!bk.date) return "Please choose a date for your visit.";
+    if(!bk.slot) return "Please pick a time slot.";
+    const prob = slotProblem(bk.slot24);
+    if(prob) return prob;
+  }
+  if(bk.step === 3){
+    if(bmName.value.trim().length < 2) return "Please tell us your name.";
+    const digits = bmPhone.value.replace(/\D/g,"").length;
+    if(!/^[+0-9][0-9\s()\-]*$/.test(bmPhone.value.trim()) || digits < 7 || digits > 15) return "Please enter a valid mobile number.";
+  }
+  return "";
+}
+$("#bmNext").addEventListener("click", ()=>{
+  const err = validateStep();
+  if(err){ showErr(err); return; }
+  if(bk.step < 3){ setStep(bk.step + 1); return; }
+  /* confirm */
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let ref = "RS-"; for(let i=0;i<6;i++) ref += chars[Math.floor(Math.random()*chars.length)];
+  $("#bmRef").textContent = ref;
+  const niceDate = new Date(bk.date + "T12:00:00").toLocaleDateString("en-GB",{ weekday:"short", day:"numeric", month:"short", year:"numeric" });
+  $("#bmSum").innerHTML =
+    "<div><span>Experience</span><b>"+bk.exp+"</b></div>" +
+    "<div><span>Guests</span><b>"+bk.guests+"</b></div>" +
+    "<div><span>Date</span><b>"+niceDate+"</b></div>" +
+    "<div><span>Time</span><b>"+bk.slot+"</b></div>" +
+    "<div><span>Name</span><b>"+esc(bmName.value.trim())+"</b></div>" +
+    "<div><span>Price</span><b>"+bk.price+"</b></div>" +
+    "<div><span>Total</span><b>"+(bk.amount ? money(bk.amount * bk.guests) : "Free")+"</b></div>";
+  const waLines = ["Hello Rosalie! I'd like to book:", "",
+    "Experience: " + bk.exp,
+    "Guests: " + bk.guests,
+    "Date: " + niceDate,
+    "Time: " + bk.slot,
+    "Name: " + bmName.value.trim(),
+    "Phone: " + bmPhone.value.trim(),
+    "Total: " + (bk.amount ? money(bk.amount * bk.guests) : "Free"),
+    "Reference: " + ref, "", "Thank you!"];
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n")), "_blank", "noopener");
+  bk.done = true;
+  setStep(4);
+});
+$("#bmBack").addEventListener("click", ()=>{ if(bk.step > 1) setStep(bk.step - 1); });
+function resetBooking(){
+  bk.step = 1; bk.date = ""; bk.slot = ""; bk.slot24 = ""; bk.done = false; bk.guests = 2;
+  $("#gCount").textContent = "2";
+  bmDate.value = ""; bmName.value = ""; bmPhone.value = "";
+  $$("#slotGrid .slot").forEach(s=> s.classList.remove("sel")); refreshSlots();
+  setStep(1);
+}
+function openBooking(){
+  if(bk.done) resetBooking();
+  bookModal.classList.add("show"); lockScroll(true);
+}
+function closeBooking(){
+  bookModal.classList.remove("show");
+  if(!anyOverlayOpen()) lockScroll(false);
+}
+$$("[data-book]").forEach(b=> b.addEventListener("click", openBooking));
+$("#bmClose").addEventListener("click", closeBooking);
+$("#bmShade").addEventListener("click", closeBooking);
+
+/* ---------- Location overlay ---------- */
+const locOverlay = $("#locOverlay");
+function openLoc(){ locOverlay.classList.add("show"); lockScroll(true); }
+function closeLoc(){ locOverlay.classList.remove("show"); if(!anyOverlayOpen()) lockScroll(false); }
+document.addEventListener("click", e=>{ if(e.target.closest("[data-loc]")) openLoc(); });
+$("#locClose").addEventListener("click", closeLoc);
+$("#locBack").addEventListener("click", closeLoc);
+locOverlay.addEventListener("click", e=>{ if(e.target === locOverlay) closeLoc(); });
+
+/* ---------- Escape key ---------- */
+document.addEventListener("keydown", e=>{
+  if(e.key !== "Escape") return;
+  if(locOverlay.classList.contains("show")) closeLoc();
+  else if(bookModal.classList.contains("show")) closeBooking();
+  else closeOverlays();
+});
+
+/* ---------- Motion: Lenis + GSAP (graceful fallback) ---------- */
+function ioFallback(){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  $$(".rv").forEach(el=> io.observe(el));
+}
+if(!reduced && window.Lenis){
+  try{
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenisRef = lenis;
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }catch(e){ lenis = null; lenisRef = null; }
+}
+if(!reduced && window.gsap && window.ScrollTrigger){
+  document.documentElement.classList.add("gsap-on");
+  gsap.registerPlugin(ScrollTrigger);
+  if(lenis) lenis.on("scroll", ScrollTrigger.update);
+  gsap.utils.toArray(".rv").forEach(el=>{
+    gsap.to(el, { opacity:1, y:0, duration:.95, ease:"power3.out",
+      scrollTrigger:{ trigger: el, start: "top 88%", once: true } });
+  });
+  gsap.utils.toArray(".parallax").forEach(img=>{
+    gsap.fromTo(img, { yPercent:-6 }, { yPercent:6, ease:"none",
+      scrollTrigger:{ trigger: img.closest(".sp-media") || img, start:"top bottom", end:"bottom top", scrub:true } });
+  });
+  gsap.to("#heroImg", { yPercent:10, ease:"none",
+    scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true } });
+}else{
+  ioFallback();
+}
+})();
+</script>
+</body>
+</html>
